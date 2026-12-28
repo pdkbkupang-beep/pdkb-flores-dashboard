@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard Kinerja PDKB Flores 2026 | PLN - Rev4</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--navy:#092f55;--blue:#087fb8;--cyan:#19b4d7;--yellow:#ffe500;--bg:#f3f7fb;--ink:#18344f;--muted:#70849a;--line:#e4edf4;--green:#12a879;--red:#e35c65;--shadow:0 8px 26px rgba(10,54,91,.07)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}header{background:linear-gradient(120deg,#062d50,#075e94 65%,#079fd0);padding:19px clamp(16px,3vw,42px);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 7px 24px #07385b26}.brand{display:flex;align-items:center;gap:18px}.brand img{width:140px;max-height:74px;object-fit:contain;background:#fff;border-radius:10px;padding:5px}.brand h1{font-size:clamp(19px,2vw,27px);margin:0 0 5px;letter-spacing:.2px}.brand p{margin:0;color:#d5effa;font-size:12px;letter-spacing:1.1px}.headright{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer;background:#fff;color:var(--navy)}.btn.yellow{background:var(--yellow);color:#153d5c}.btn.outline{background:#ffffff18;color:white;border:1px solid #ffffff55}main{max-width:1600px;margin:auto;padding:22px clamp(12px,2.5vw,34px)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.control{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:white;color:var(--ink);font:inherit;font-size:13px}.sync{font-size:12px;color:var(--muted)}.sync b{color:var(--green)}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 2px 12px}.section-title h2{font-size:17px;margin:0;color:var(--navy)}.section-title p{margin:4px 0 0;color:var(--muted);font-size:12px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);min-width:0}.kpi{padding:17px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;right:-22px;top:-25px;width:85px;height:85px;border-radius:50%;background:#0b9dce0b}.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.kpi-label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}.kpi-icon{width:32px;height:32px;border-radius:9px;background:#eaf7fc;color:var(--blue);display:grid;place-items:center;font-size:16px;font-weight:900}.kpi-value{font-size:clamp(19px,2vw,27px);font-weight:850;color:var(--navy);margin:13px 0 4px;overflow-wrap:anywhere}.kpi-target{font-size:11px;color:var(--muted);line-height:1.5}.progress{height:7px;background:#edf2f6;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan))}.progress-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}.pct{font-size:13px;font-weight:850;color:var(--green)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chart-card{padding:18px}.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.chart-head h3{font-size:14px;margin:0;color:var(--navy)}.chart-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.chart-wrap{height:330px;position:relative}.wide{grid-column:1/-1}.note{background:#fff9df;border:1px solid #f3e6a2;border-radius:10px;padding:10px 12px;color:#78621a;font-size:12px;line-height:1.5;margin-top:12px}.top10-wrap{height:410px;position:relative}.insights{display:grid;grid-template-columns:1.1fr 1fr;gap:15px;margin-top:15px}.insight{padding:18px}.insight h3{margin:0 0 12px;font-size:14px;color:var(--navy)}.insight-list{display:grid;gap:9px}.insight-item{background:#f4f9fc;border-left:3px solid var(--cyan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5}.table-card{margin-top:15px;padding:18px}.table-wrap{overflow:auto;max-height:400px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f2f7fa;color:var(--navy);position:sticky;top:0}tr:hover td{background:#f8fbfd}.menurow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.menu-chip{border:1px solid #d7e6ef;background:#fff;border-radius:9px;padding:8px 11px;font-size:12px;color:var(--navy);font-weight:750;cursor:pointer}.modal{position:fixed;inset:0;background:#071d30a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.open{display:flex}.modalbox{background:white;border-radius:15px;padding:22px;width:min(500px,100%)}.modalbox h2{margin:0 0 12px;color:var(--navy)}.modalbox label{display:block;font-size:12px;font-weight:750;margin:12px 0 5px}.modalbox input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}footer{text-align:center;color:#8496a7;font-size:11px;padding:20px}@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.charts,.insights{grid-template-columns:1fr}.wide{grid-column:auto}.kpis{grid-template-columns:repeat(2,1fr)}.chart-wrap{height:290px}.top10-wrap{height:390px}}@media(max-width:460px){.brand img{width:100px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:13px}.kpi-value{font-size:18px}}
 
@@ -101,14 +101,14 @@
 <section class="approval-section" id="approvalSection">
  <button class="lm-back" onclick="closeApproval()">← Kembali ke Dashboard Utama</button>
  <div class="approval-wrap">
-  <div class="approval-hero"><h2>APPROVAL SP2B / SP3B</h2><p>Multi Paket ZIP • Persetujuan per pengguna • Arsip PDF sumber tanpa perubahan</p></div>
+  <div class="approval-hero"><h2>APPROVAL SP2B / SP3B</h2><p>Multi Paket ZIP • Nama penanda tangan dibaca dari seluruh PDF • Arsip PDF sumber tetap utuh</p></div>
   <div class="approval-grid">
    <div class="approval-card">
     <h3 style="margin-top:0">＋ Tambah Paket ZIP</h3>
-    <div class="approval-drop"><div style="font-size:28px">🗜️</div><b>Unggah satu atau beberapa ZIP</b><p class="approval-muted">Setiap ZIP mewakili satu pekerjaan.</p><input id="approvalZipInput" type="file" accept=".zip,application/zip" multiple><p class="approval-muted" id="approvalUploadMsg">PDF di dalam ZIP akan ditampilkan.</p></div>
-    <h3>Akun pengguna (demo)</h3><select id="approvalUser" style="width:100%;padding:9px"><option value="">Pilih akun demo</option></select>
-    <p class="approval-muted">Peringatan: pemilih akun hanya simulasi antarmuka, bukan autentikasi. Jangan gunakan untuk persetujuan resmi sebelum integrasi login server dan TTE tersertifikasi.</p>
-    <div class="approval-card" style="background:#fff8df;margin-top:12px;font-size:12px">PDF sumber tidak ditimpa, tidak diberi watermark, tidak ditambah halaman, dan tidak diubah. Log persetujuan disimpan terpisah.</div>
+    <div class="approval-drop"><div style="font-size:28px">🗜️</div><b>Unggah satu atau beberapa ZIP</b><p class="approval-muted">Setiap ZIP mewakili satu pekerjaan.</p><input id="approvalZipInput" type="file" accept=".zip,application/zip" multiple><p class="approval-muted" id="approvalUploadMsg">PDF di dalam ZIP akan dibaca; nama kandidat penanda tangan ditampilkan untuk diverifikasi. PDF hasil scan tanpa teks mungkin tidak terbaca otomatis.</p></div>
+    <h3>Identitas penanda tangan (prototipe)</h3><select id="approvalUser" style="width:100%;padding:9px"><option value="">Pilih nama hasil pembacaan PDF</option></select>
+    <p class="approval-muted">Nama kandidat dibaca dari teks seluruh PDF dalam ZIP dan harus diverifikasi. Pemilihan nama ini masih prototipe browser, bukan login atau autentikasi resmi.</p>
+    <div class="approval-card" style="background:#fff8df;margin-top:12px;font-size:12px">PDF sumber disalin byte-for-byte tanpa perubahan. Bukti approval per nama disertakan dalam ZIP hasil unduhan sebagai tabel CSV/HTML; tidak ditempelkan ke PDF asli.</div>
    </div>
    <div>
     <div class="approval-card"><h3 style="margin-top:0">Daftar Paket Pekerjaan</h3><div style="overflow:auto"><table class="approval-table"><thead><tr><th>Paket ZIP</th><th>PDF</th><th>Status</th><th>Pilih</th></tr></thead><tbody id="approvalPackages"><tr><td colspan="4">Belum ada paket ZIP.</td></tr></tbody></table></div></div>
@@ -360,21 +360,173 @@ function renderLeadMeasure(){let data=lmData,selected=document.getElementById('l
 
 
 // Modul tambahan Approval SP2B/SP3B. PDF sumber diarsipkan byte-for-byte tanpa modifikasi.
-const approvalPeople=['Rian Nur Hidayat','Marzuki Nyam’ad Nato','Faathir Tarmizi','Arif Budiman','Fauzan Nato','Sulaiman H.','Manager ULP'];
-const approvalRoles=['Team Leader PDKB','Pengawas K3','Pelaksana PDKB','Asman Jaringan & Konstruksi','Pelaksana PDKB','Pengawas PDKB','Manager ULP'];
+
 let approvalPacks=[],approvalSelected=-1,approvalCurrentUser='';
+const approvalNorm=s=>String(s||'').normalize('NFKC').replace(/\s+/g,' ').trim();
+const approvalKey=s=>approvalNorm(s).toLocaleUpperCase('id-ID').replace(/[.,]/g,'').replace(/\s+/g,' ');
+const approvalEsc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const approvalRoleHints=[
+ ['ASMAN JAR','Asman Jaringan & Konstruksi'],['ASMAN JARINGAN','Asman Jaringan & Konstruksi'],
+ ['TL PDKB','Team Leader PDKB'],['TEAM LEADER','Team Leader PDKB'],
+ ['PENGAWAS K3','Pengawas K3'],['PENGAWAS PEKERJAAN','Pengawas Pekerjaan'],
+ ['KEPALA REGU','Kepala Regu PDKB'],['PELAKSANA','Pelaksana PDKB'],
+ ['PREPARATOR','Preparator PDKB'],['SURVEYOR','Preparator / Surveyor']
+];
+function approvalGuessRole(text,name){
+ const lines=String(text||'').split(/\r?\n/);
+ const key=approvalKey(name);
+ for(let i=0;i<lines.length;i++){
+   if(approvalKey(lines[i]).includes(key)){
+     const around=lines.slice(Math.max(0,i-3),Math.min(lines.length,i+2)).join(' ').toUpperCase();
+     for(const [hint,role] of approvalRoleHints) if(around.includes(hint)) return role;
+   }
+ }
+ return 'Jabatan perlu diverifikasi';
+}
+function approvalCandidateNames(text){
+ const out=new Map();
+ const excluded=/^(NAMA|TANGGAL|TANDA TANGAN|MENYETUJUI|DISETUJUI OLEH|DIPERIKSA OLEH|DISUSUN OLEH|PENGAWAS|PELAKSANA|ASMAN|TEAM LEADER|KEPALA REGU|UNIT|UP3|ULP|PT PLN|NO|NOMOR|JABATAN|SERTIFIKAT|KEWENANGAN|FORMULIR|DOKUMENTASI|KETERANGAN|ZERO ACCIDENT|PEMOHON|LOKASI|JENIS PEKERJAAN)\b/i;
+ const lines=String(text||'').replace(/\u00a0/g,' ').split(/\r?\n/).map(x=>approvalNorm(x)).filter(Boolean);
+ for(const line of lines){
+   if(line.length<7||line.length>75||excluded.test(line)) continue;
+   if(/[0-9@:/\\]/.test(line)) continue;
+   const cleaned=line.replace(/[()[\],.;]+/g,' ').replace(/\s+/g,' ').trim();
+   const words=cleaned.split(' ');
+   if(words.length<2||words.length>5) continue;
+   if(!words.every(w=>/^[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]*$/.test(w))) continue;
+   if(!/[A-ZÀ-ÖØ-Þ]{2}/.test(cleaned)) continue;
+   const k=approvalKey(cleaned);
+   if(['PT PLN PERSERO','UNIT INDUK WILAYAH','UP3 FLORES BAGIAN BARAT','SISTEM MANAJEMEN K3'].includes(k)) continue;
+   if(!out.has(k)) out.set(k,cleaned);
+ }
+ return [...out.values()];
+}
+async function approvalReadPdfText(bytes){
+ if(!window.pdfjsLib) throw new Error('Pustaka pembaca PDF belum tersedia. Periksa koneksi internet.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const doc=await pdfjsLib.getDocument({data:bytes}).promise;
+ let pages=[];
+ for(let n=1;n<=doc.numPages;n++){
+   const page=await doc.getPage(n),content=await page.getTextContent();
+   let items=content.items.map(x=>({str:x.str,y:Math.round(x.transform?.[5]||0)}));
+   items.sort((a,b)=>b.y-a.y);
+   let lines=[],lastY=null;
+   for(const it of items){
+     if(lastY===null||Math.abs(it.y-lastY)>3) lines.push(it.str);
+     else lines[lines.length-1]+=' '+it.str;
+     lastY=it.y;
+   }
+   pages.push(lines.join('\n'));
+ }
+ return pages.join('\n');
+}
+async function approvalAnalyzePackage(p){
+ const candidates=new Map();
+ for(const f of p.files){
+   try{
+     const txt=await approvalReadPdfText(f.bytes);
+     f.textExtracted=true;
+     f.candidateNames=approvalCandidateNames(txt);
+     f.candidateNames.forEach(n=>{
+       const k=approvalKey(n);
+       if(!candidates.has(k)) candidates.set(k,{name:n,role:approvalGuessRole(txt,n),sources:[]});
+       const c=candidates.get(k);
+       if(!c.sources.includes(f.name)) c.sources.push(f.name);
+       if(c.role==='Jabatan perlu diverifikasi') c.role=approvalGuessRole(txt,n);
+     });
+   }catch(err){f.textError=err.message;f.candidateNames=[]}
+ }
+ p.people=[...candidates.values()].map(x=>({...x,selected:true}));
+ p.analysisDone=true;
+}
 function openApproval(){document.getElementById('dashboardHome').style.display='none';document.getElementById('leadMeasureSection').classList.remove('active');document.getElementById('approvalSection').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});approvalRender()}
 function closeApproval(){document.getElementById('approvalSection').classList.remove('active');document.getElementById('dashboardHome').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
-(function initApproval(){let u=document.getElementById('approvalUser');u.innerHTML='<option value="">Pilih akun demo</option>'+approvalPeople.map(n=>`<option value="${n}">${n}</option>`).join('');u.addEventListener('change',()=>{approvalCurrentUser=u.value;approvalRender()});
-let inp=document.getElementById('approvalZipInput');inp.addEventListener('change',async e=>{if(!window.JSZip){alert('Pustaka ZIP belum tersedia. Periksa koneksi internet.');return}let files=[...e.target.files];for(const f of files){try{let z=await JSZip.loadAsync(f),pdfs=[];for(const [name,obj] of Object.entries(z.files)){if(!obj.dir&&name.toLowerCase().endsWith('.pdf'))pdfs.push({name:name.split('/').pop(),bytes:await obj.async('uint8array')})}if(!pdfs.length){alert(f.name+' tidak mengandung PDF.');continue}approvalPacks.push({id:Date.now()+Math.random(),name:f.name,files:pdfs,approvals:{},date:new Date().toLocaleString('id-ID')});approvalSelected=approvalPacks.length-1}catch(err){alert('Gagal membaca '+f.name+': '+err.message)}}document.getElementById('approvalUploadMsg').textContent=files.length+' ZIP diproses.';approvalRender();e.target.value=''})})();
-function approvalStatus(p){let n=Object.keys(p.approvals).length;return n===approvalPeople.length?'Approved':n?'Proses':'Menunggu'}
-function approvalRender(){let tb=document.getElementById('approvalPackages');tb.innerHTML=approvalPacks.map((p,i)=>`<tr><td><b>${p.name}</b><br><span class="approval-muted">${p.date}</span></td><td>${p.files.length}</td><td><span class="approval-pill">${approvalStatus(p)} (${Object.keys(p.approvals).length}/${approvalPeople.length})</span></td><td><button class="btn" onclick="approvalSelect(${i})">Lihat</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada paket ZIP.</td></tr>';if(approvalSelected<0||!approvalPacks[approvalSelected]){document.getElementById('approvalDetailTitle').textContent='Detail Paket';document.getElementById('approvalDocs').textContent='Pilih atau unggah paket ZIP.';document.getElementById('approvalPeople').textContent='Belum ada paket.';document.getElementById('approvalDownloadZip').disabled=true;return}let p=approvalPacks[approvalSelected];document.getElementById('approvalDetailTitle').textContent=p.name+' • '+approvalStatus(p);document.getElementById('approvalDocs').innerHTML=p.files.map(f=>`<div class="approval-doc"><span>📄 ${f.name}</span><span>${(f.bytes.length/1024).toFixed(1)} KB</span></div>`).join('');document.getElementById('approvalPeople').innerHTML=approvalPeople.map((n,i)=>{let a=p.approvals[n],mine=approvalCurrentUser===n;return `<div class="approval-person"><span><b>${n}</b><br><span class="approval-muted">${approvalRoles[i]} ${a?'• '+a.time:''}</span></span>${a?'<span class="approval-pill">✓ Approved</span>':mine?`<button class="btn primary" onclick="approvalApprove(${i})">Approve saya</button>`:'<button class="btn" disabled>🔒 Terkunci</button>'}</div>`}).join('');document.getElementById('approvalDownloadZip').disabled=!Object.keys(p.approvals).length}
-function approvalSelect(i){approvalSelected=i;approvalRender()}
-function approvalApprove(i){let p=approvalPacks[approvalSelected],n=approvalPeople[i];if(!approvalCurrentUser){alert('Pilih akun terlebih dahulu.');return}if(approvalCurrentUser!==n){alert('Ditolak: pengguna hanya dapat menyetujui atas nama sendiri.');return}if(p.approvals[n])return;if(!confirm('Setujui paket '+p.name+' atas nama '+n+'?'))return;p.approvals[n]={role:approvalRoles[i],time:new Date().toLocaleString('id-ID')};approvalRender()}
-function approvalLogRows(p){return ['Nama,Jabatan,Status,Waktu,Paket ZIP',...approvalPeople.map((n,i)=>{let a=p.approvals[n];return `"${n}","${approvalRoles[i]}","${a?'Approved':'Menunggu'}","${a?.time||''}","${p.name}"`})].join('\n')}
-function approvalDownloadLog(){let p=approvalPacks[approvalSelected];if(!p)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([approvalLogRows(p)],{type:'text/csv'}));a.download='LOG_APPROVAL_'+p.name.replace(/\.zip$/i,'')+'.csv';a.click();URL.revokeObjectURL(a.href)}
-async function approvalDownloadOriginals(){let p=approvalPacks[approvalSelected];if(!p||!window.JSZip)return;let z=new JSZip(),folder=z.folder('PDF_SUMBER_TANPA_PERUBAHAN');p.files.forEach(f=>folder.file(f.name,f.bytes));z.file('LOG_APPROVAL_TERPISAH.csv',approvalLogRows(p));z.file('KETERANGAN_ARSIP.txt','PDF di folder PDF_SUMBER_TANPA_PERUBAHAN disalin persis dari ZIP sumber dan tidak diubah. Log persetujuan berada terpisah dalam CSV. Status approval pada modul ini masih demo browser, bukan autentikasi terverifikasi atau TTE tersertifikasi.');let blob=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=p.name.replace(/\.zip$/i,'')+'_ARSIP_PDF_ASLI.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-
+(function initApproval(){
+ let u=document.getElementById('approvalUser');
+ u.addEventListener('change',()=>{approvalCurrentUser=u.value;approvalRender()});
+ let inp=document.getElementById('approvalZipInput');
+ inp.addEventListener('change',async e=>{
+   if(!window.JSZip){alert('Pustaka ZIP belum tersedia. Periksa koneksi internet.');return}
+   const files=[...e.target.files];
+   for(const f of files){
+     try{
+       const z=await JSZip.loadAsync(f),pdfs=[];
+       for(const [name,obj] of Object.entries(z.files)){
+         if(!obj.dir&&name.toLowerCase().endsWith('.pdf')){
+           pdfs.push({name:name.split('/').pop(),path:name,bytes:await obj.async('uint8array')});
+         }
+       }
+       if(!pdfs.length){alert(f.name+' tidak mengandung PDF.');continue}
+       const pack={id:Date.now()+Math.random(),name:f.name,files:pdfs,approvals:{},date:new Date().toLocaleString('id-ID'),people:[],analysisDone:false};
+       approvalPacks.push(pack);approvalSelected=approvalPacks.length-1;
+       document.getElementById('approvalUploadMsg').textContent='Membaca teks dan nama dari '+pdfs.length+' PDF pada '+f.name+'...';
+       approvalRender();
+       await approvalAnalyzePackage(pack);
+     }catch(err){alert('Gagal membaca '+f.name+': '+err.message)}
+   }
+   document.getElementById('approvalUploadMsg').textContent=files.length+' ZIP diproses. Periksa dan verifikasi daftar kandidat nama.';
+   approvalCurrentUser='';u.value='';approvalRender();e.target.value='';
+ });
+})();
+function approvalSelectedPeople(p){return (p.people||[]).filter(x=>x.selected)}
+function approvalStatus(p){const people=approvalSelectedPeople(p),n=people.filter(x=>p.approvals[approvalKey(x.name)]).length;return people.length&&n===people.length?'Approved':n?'Proses':'Menunggu'}
+function approvalRender(){
+ const tb=document.getElementById('approvalPackages');
+ tb.innerHTML=approvalPacks.map((p,i)=>`<tr><td><b>${approvalEsc(p.name)}</b><br><span class="approval-muted">${approvalEsc(p.date)}</span></td><td>${p.files.length}</td><td><span class="approval-pill">${approvalStatus(p)} (${Object.keys(p.approvals).length}/${approvalSelectedPeople(p).length})</span></td><td><button class="btn" onclick="approvalSelect(${i})">Lihat</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada paket ZIP.</td></tr>';
+ const u=document.getElementById('approvalUser');
+ if(approvalSelected<0||!approvalPacks[approvalSelected]){
+   document.getElementById('approvalDetailTitle').textContent='Detail Paket';
+   document.getElementById('approvalDocs').textContent='Pilih atau unggah paket ZIP.';
+   document.getElementById('approvalPeople').textContent='Belum ada paket.';
+   document.getElementById('approvalDownloadZip').disabled=true;
+   u.innerHTML='<option value="">Pilih nama hasil pembacaan PDF</option>';return;
+ }
+ const p=approvalPacks[approvalSelected],people=approvalSelectedPeople(p);
+ document.getElementById('approvalDetailTitle').textContent=p.name+' • '+approvalStatus(p);
+ document.getElementById('approvalDocs').innerHTML=p.files.map(f=>`<div class="approval-doc"><span>📄 ${approvalEsc(f.name)}</span><span>${(f.bytes.length/1024).toFixed(1)} KB ${f.textError?'• teks tidak terbaca':''}</span></div>`).join('');
+ let candidates=(p.people||[]).map((x,i)=>`<label class="approval-person" style="display:flex;align-items:flex-start;gap:8px"><input type="checkbox" ${x.selected?'checked':''} onchange="approvalTogglePerson(${i},this.checked)"><span><b>${approvalEsc(x.name)}</b><br><span class="approval-muted">${approvalEsc(x.role)} • Sumber: ${approvalEsc(x.sources.join(', '))}</span></span></label>`).join('');
+ const approvalRows=people.map(x=>{
+   const k=approvalKey(x.name),a=p.approvals[k],mine=approvalCurrentUser===k;
+   return `<div class="approval-person"><span><b>${approvalEsc(x.name)}</b><br><span class="approval-muted">${approvalEsc(x.role)} ${a?'• '+approvalEsc(a.time):''}</span></span>${a?'<span class="approval-pill">✓ Approved</span>':mine?`<button class="btn primary" onclick="approvalApprove('${encodeURIComponent(k)}')">Approve saya</button>`:'<button class="btn" disabled>🔒 Terkunci</button>'}</div>`;
+ }).join('');
+ document.getElementById('approvalPeople').innerHTML=
+   `<div class="approval-card" style="background:#f5f9fc;margin-bottom:12px"><b>Kandidat penanda tangan dari seluruh PDF</b><p class="approval-muted">Centang nama yang benar-benar menjadi penanda tangan untuk paket ini. Nama dan jabatan yang terdeteksi otomatis wajib diverifikasi terhadap dokumen sumber.</p>${candidates||'<p class="approval-muted">Tidak ditemukan nama yang dapat dibaca. Periksa PDF hasil scan atau gunakan dokumen PDF berbasis teks.</p>'}</div>
+   <div style="margin:8px 0"><b>Persetujuan per nama</b></div>${approvalRows||'<p class="approval-muted">Belum ada nama yang dipilih.</p>'}`;
+   u.innerHTML='<option value="">Pilih identitas untuk simulasi</option>'+people.map(x=>`<option value="${approvalEsc(approvalKey(x.name))}" ${approvalCurrentUser===approvalKey(x.name)?'selected':''}>${approvalEsc(x.name)}</option>`).join('');
+   document.getElementById('approvalDownloadZip').disabled=!p.analysisDone;
+}
+function approvalTogglePerson(i,checked){const p=approvalPacks[approvalSelected];if(!p||!p.people[i])return;p.people[i].selected=checked;if(!checked)delete p.approvals[approvalKey(p.people[i].name)];approvalCurrentUser='';approvalRender()}
+function approvalSelect(i){approvalSelected=i;approvalCurrentUser='';approvalRender()}
+function approvalApprove(encodedKey){
+ const p=approvalPacks[approvalSelected],k=decodeURIComponent(encodedKey),person=(p?.people||[]).find(x=>approvalKey(x.name)===k);
+ if(!person)return;
+ if(!approvalCurrentUser){alert('Pilih identitas terlebih dahulu.');return}
+ if(approvalCurrentUser!==k){alert('Ditolak: pengguna hanya dapat menyetujui atas nama identitas yang dipilih.');return}
+ if(p.approvals[k])return;
+ if(!confirm('Setujui paket '+p.name+' atas nama '+person.name+'?'))return;
+ p.approvals[k]={name:person.name,role:person.role,time:new Date().toLocaleString('id-ID'),sources:person.sources};
+ approvalRender();
+}
+function approvalCsvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function approvalLogRows(p){
+ const rows=[['Nama','Jabatan terdeteksi (perlu verifikasi)','Status','Waktu Approval','Sumber PDF','Paket ZIP']];
+ for(const x of approvalSelectedPeople(p)){const a=p.approvals[approvalKey(x.name)];rows.push([x.name,x.role,a?'Approved':'Menunggu',a?.time||'',x.sources.join('; '),p.name])}
+ return rows.map(r=>r.map(approvalCsvCell).join(',')).join('\r\n');
+}
+function approvalApprovalHtml(p){
+ const rows=approvalSelectedPeople(p).map(x=>{const a=p.approvals[approvalKey(x.name)];return `<tr><td>${approvalEsc(x.name)}</td><td>${approvalEsc(x.role)}</td><td>${a?'Approved':'Menunggu'}</td><td>${approvalEsc(a?.time||'')}</td><td>${approvalEsc(x.sources.join(', '))}</td></tr>`}).join('');
+ return `<!doctype html><html lang="id"><meta charset="utf-8"><title>Daftar Approval ${approvalEsc(p.name)}</title><style>body{font:14px Arial;margin:32px;color:#18344f}h2{color:#075e94}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd8e2;padding:8px;text-align:left}th{background:#e8f3fb}</style><h2>DAFTAR APPROVAL PER PERSONEL</h2><p>Paket: ${approvalEsc(p.name)}</p><p>Daftar ini adalah rekaman prototipe browser, bukan tanda tangan elektronik tersertifikasi.</p><table><thead><tr><th>Nama</th><th>Jabatan</th><th>Status</th><th>Waktu</th><th>Sumber PDF</th></tr></thead><tbody>${rows}</tbody></table></html>`;
+}
+function approvalDownloadLog(){const p=approvalPacks[approvalSelected];if(!p)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([approvalLogRows(p)],{type:'text/csv;charset=utf-8'}));a.download='DAFTAR_APPROVAL_PER_PERSONEL_'+p.name.replace(/\.zip$/i,'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function approvalDownloadOriginals(){
+ const p=approvalPacks[approvalSelected];if(!p||!window.JSZip)return;
+ const z=new JSZip(),folder=z.folder('PDF_SUMBER_TANPA_PERUBAHAN');
+ p.files.forEach((f,i)=>folder.file(f.path||f.name,f.bytes));
+ z.file('DAFTAR_APPROVAL_PER_PERSONEL.csv',approvalLogRows(p));
+ z.file('DAFTAR_APPROVAL_PER_PERSONEL.html',approvalApprovalHtml(p));
+ z.file('KETERANGAN_ARSIP.txt','Semua PDF di folder PDF_SUMBER_TANPA_PERUBAHAN disalin byte-for-byte dari ZIP sumber dan tidak diubah. Daftar approval per personel disertakan di tingkat paket dalam file CSV dan HTML di ZIP yang sama. Jabatan/nama kandidat perlu diverifikasi. Status di modul browser ini belum merupakan autentikasi server atau TTE tersertifikasi.');
+ const blob=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=p.name.replace(/\.zip$/i,'')+'_ARSIP_DAN_APPROVAL.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
 populateFeeders();render();renderMenus();refreshAddedSections();syncSheet();setInterval(syncSheet,60000);
 
 </script></body></html>
